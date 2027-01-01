@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vermutech-v5';
+const CACHE_NAME = 'vermutech-v6';
 const urlsToCache = [
   '/',
   '/index.html',
