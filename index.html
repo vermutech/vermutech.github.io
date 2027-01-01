@@ -102,7 +102,8 @@
         /* Skip to main content link for accessibility */
         .skip-link {
             position: absolute;
-            top: -40px;
+            top: 0;
+            transform: translateY(-100%);
             left: 0;
             background: var(--vermutech-deep);
             color: #fff;
@@ -112,7 +113,7 @@
             z-index: 100;
         }
         .skip-link:focus {
-            top: 0;
+            transform: translateY(0);
         }
         /* Enhanced focus indicators for better keyboard navigation */
         a:focus,
@@ -120,6 +121,7 @@
             outline: 3px solid var(--vermutech-orange);
             outline-offset: 2px;
         }
+        header a:focus-visible,
         .cta-button:focus {
             outline: 3px solid var(--text-dark);
             outline-offset: 4px;
@@ -130,18 +132,14 @@
         }
         header {
             background: linear-gradient(160deg, #f79d62, var(--vermutech-orange));
-            color: #fff;
-            padding: 60px 20px 40px;
+            color: var(--text-dark);
+            padding: clamp(32px, 5vw, 60px) 20px 40px;
             text-align: center;
             position: relative;
             overflow: hidden;
         }
         .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 99;
-            background: rgba(43,30,22,0.9);
-            backdrop-filter: blur(8px);
+            background: var(--text-dark);
             padding: 10px 20px;
             display: flex;
             justify-content: space-between;
@@ -160,21 +158,14 @@
             display: flex;
             gap: 18px;
         }
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
         .nav-links a:hover {
-            color: #fff;
-        }
-        .nav-links a.active {
-            color: #fff;
-            position: relative;
-        }
-        .nav-links a.active::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -4px;
-            height: 2px;
-            background: #fff;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
         }
         header::after {
             content: "";
@@ -200,38 +191,33 @@
             width: 96px;
             margin-bottom: 20px;
         }
-        .eyebrow {
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            font-size: 0.85rem;
-            color: #fff;
-            margin-bottom: 12px;
-        }
         header h1 {
             font-family: 'Raleway', sans-serif;
             font-size: clamp(2rem, 4vw, 3rem);
-            margin: 10px 0;
+            margin: 0 0 12px;
+            line-height: 1.15;
+            text-wrap: balance;
         }
         .subheading {
             font-size: 1.15rem;
             margin: 0 auto 24px;
             max-width: 520px;
         }
-        .hero-highlights {
+        .hero-actions {
             display: flex;
-            gap: 16px;
             flex-wrap: wrap;
+            align-items: center;
             justify-content: center;
-            margin: 24px 0;
-            padding: 0;
-            list-style: none;
+            gap: 12px 22px;
         }
-        .hero-highlights li {
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 999px;
-            padding: 8px 18px;
-            font-size: 0.95rem;
+        .site-nav a:focus-visible {
+            outline-color: #fff;
+        }
+        .hero-actions > a:not(.cta-button) {
+            color: inherit;
+            font-weight: 700;
+            padding: 10px 0;
+            text-underline-offset: 0.2em;
         }
         main {
             max-width: 960px;
@@ -278,69 +264,40 @@
             color: #fff;
             border-color: #2b1e16;
         }
-        .secondary-actions {
-            margin-top: 20px;
-            font-size: 0.95rem;
-        }
-        .secondary-actions a {
-            color: #fff;
-            font-weight: 600;
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-decoration-color: rgba(255,255,255,0.5);
-        }
-        .highlights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-        .subscription-embed {
-            margin-top: 24px;
-            display: flex;
-            justify-content: center;
-        }
-        .subscription-embed iframe {
-            max-width: 100%;
-            border-radius: 16px;
-            border: 1px solid #f1d2b2;
-        }
-        .cta-stack {
-            margin-top: 16px;
-            text-align: center;
-        }
-        .highlight-card {
-            border: 1px solid #f5d5b6;
-            border-radius: 16px;
-            padding: 20px;
+        .sample {
             background: var(--vermutech-cream);
         }
-        .highlight-card h3 {
-            margin-top: 0;
-            font-size: 1.1rem;
+        .sample blockquote {
+            margin: 0 0 16px;
+            max-width: 65ch;
         }
-        .stats-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+        .sample p:last-child {
+            margin-bottom: 0;
         }
-        .stat {
-            flex: 1 1 180px;
-            text-align: center;
-            border: 1px solid #f5d5b6;
-            border-radius: 16px;
-            padding: 20px;
-        }
-        .stat strong {
-            display: block;
-            font-size: 1.8rem;
+        main a:not(.cta-button) {
             color: var(--vermutech-deep);
+            text-underline-offset: 0.2em;
+        }
+        .newsletter-list {
+            padding-inline-start: 1.25em;
+        }
+        .subscription-embed {
+            margin-top: 16px;
+        }
+        .subscription-embed iframe {
+            display: block;
+            max-width: 100%;
+            border: 0;
+        }
+        .cta-stack {
+            margin-top: 20px;
         }
         .about {
             background: var(--vermutech-cream);
         }
         .about-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 32px;
             align-items: center;
         }
@@ -370,7 +327,8 @@
             text-decoration: none;
         }
         .author-links a:hover {
-            color: var(--vermutech-orange);
+            color: var(--text-dark);
+            text-decoration: underline;
         }
         footer {
             background: var(--text-dark);
@@ -401,20 +359,35 @@
             section {
                 padding: 24px;
             }
-            .hero-highlights li {
-                width: 100%;
-                text-align: center;
-            }
             .site-nav {
-                flex-direction: column;
-                gap: 8px;
-                align-items: flex-start;
+                flex-wrap: wrap;
+                gap: 0 16px;
+                padding-block: 4px;
+            }
+            .site-nav .logo-mark {
+                display: inline-flex;
+                min-height: 44px;
+                align-items: center;
             }
             .nav-links {
                 flex-wrap: wrap;
+                gap: 0 14px;
+            }
+            .hero-inner {
+                padding-inline: 0;
+            }
+        }
+        @media (max-width: 360px) {
+            .logo {
+                width: 72px;
+                margin-bottom: 12px;
+            }
+            header h1 {
+                font-size: 1.75rem;
             }
         }
     </style>
+    <noscript><style>.subscription-embed { display: none; }</style></noscript>
 </head>
 <body id="top">
     <!-- Skip to main content link for keyboard users -->
@@ -423,10 +396,8 @@
     <nav class="site-nav" role="navigation" aria-label="Navegació principal">
         <a href="#top" class="logo-mark">Vermutech</a>
         <div class="nav-links">
-            <a href="#newsletter">Seccions</a>
-            <a href="#benefits">Per què</a>
+            <a href="#tast">Llegeix</a>
             <a href="#about">Sobre mi</a>
-            <a href="#community">Comunitat</a>
         </div>
     </nav>
     <header role="banner">
@@ -441,80 +412,37 @@
                      width="96" 
                      height="96">
             </picture>
-            <p class="eyebrow">Newsletter setmanal · diumenges a l'hora del vermut</p>
-        <h1>Vermutech: tecnologia, cultura digital i curiositat</h1>
-            <p class="subheading">
-                Una cita relaxada per descobrir eines, idees i històries digitals mentre gaudeixes del teu vermut.
-            </p>
-            <ul class="hero-highlights" role="list">
-                <li>💾 Programari: una eina útil a cada edició</li>
-                <li>🤔 Curiositats i cultura digital per inspirar-te</li>
-                <li>🌟 Un concepte tecnològic explicat sense fum</li>
-            </ul>
-            <a href="https://vermutech.substack.com" class="cta-button primary" id="subscribe-button" aria-label="Uneix-te al newsletter de Vermutech"><svg class="icon" aria-hidden="true"><use href="#icon-bell"></use></svg> Uneix-te a Vermutech</a>
-            <div class="secondary-actions">
-                Prefereixes mirar abans? Consulta l'<a href="https://vermutech.substack.com/archive" id="archive-button" aria-label="Consulta l'arxiu complet del newsletter">arxiu complet</a>.
+            <h1>Vermutech: tecnologia, cultura digital i curiositat</h1>
+            <p class="subheading">Una newsletter en català per descobrir eines, idees i històries digitals els diumenges a l’hora del vermut.</p>
+            <div class="hero-actions">
+                <a href="https://vermutech.substack.com/subscribe" class="cta-button primary" id="subscribe-button">Subscriu-te</a>
+                <a href="#tast">Llegeix un número</a>
             </div>
         </div>
     </header>
 
     <main id="main-content" role="main">
-        <section id="newsletter" aria-labelledby="newsletter-heading">
-            <h2 id="newsletter-heading">Què rebràs cada diumenge</h2>
-            <div class="newsletter-copy">
-                <p>
-                    Cada número segueix la mateixa estructura perquè sigui fàcil d'escanejar i d'incorporar al teu ritual de diumenge. Aquestes són les seccions fixes que trobaràs sempre:
-                </p>
-            </div>
-            <div class="highlights-grid">
-                <article class="highlight-card">
-                    <h3>🌀 "Merdes vàries"</h3>
-                    <p>Introducció personal on comparteixo què he viscut durant la setmana: descobriments, proves i anècdotes.</p>
-                </article>
-                <article class="highlight-card">
-                    <h3>💾 Programari & eines</h3>
-                    <p>Recomanacions honestes d’aplicacions o serveis que val la pena provar, amb context d’ús real.</p>
-                </article>
-                <article class="highlight-card">
-                    <h3>🤔 Curiositats</h3>
-                    <p>Petites píndoles per obrir ment: cultura digital, música, creativitat i històries que no surten als timelines.</p>
-                </article>
-                <article class="highlight-card">
-                    <h3>📦 Recursos</h3>
-                    <p>Articles, llibres i referències que ajuden a aprofundir en tendències o metodologies.</p>
-                </article>
-                <article class="highlight-card">
-                    <h3>📊 Enquesta</h3>
-                    <p>Una pregunta curta per escoltar la comunitat i saber com viu la tecnologia.</p>
-                </article>
-                <article class="highlight-card">
-                    <h3>🌟 El concepte</h3>
-                    <p>Un microassaig que explica un concepte tecnològic de manera planera i sense soroll.</p>
-                </article>
-            </div>
-            <div class="subscription-embed" id="iframe-container">
-                <iframe data-src="https://vermutech.substack.com/embed" width="480" height="150" style="border:none; background:white;" frameborder="0" scrolling="no" title="Formulari de subscripció Vermutech" loading="lazy"></iframe>
-            </div>
-            <div class="cta-stack">
-                <a href="https://vermutech.substack.com" class="cta-button primary" aria-label="Prefereixo obrir el Substack"><svg class="icon" aria-hidden="true"><use href="#icon-envelope"></use></svg> Prefereixo obrir el Substack</a>
-            </div>
+        <section class="sample" id="tast" aria-labelledby="sample-heading">
+            <h2 id="sample-heading">Un tast del Vermutech #90</h2>
+            <blockquote cite="https://vermutech.substack.com/p/vermutech-90">
+                <p>«Memstop: feia números que no posava cap utilitat “friki”. Aquesta et permet monitoritzar la memòria i esperar per llançar un procés fins que es compleixin unes condicions. Útil per evitar OOM kills.»</p>
+            </blockquote>
+            <p><a href="https://vermutech.substack.com/p/vermutech-90">Llegeix el número #90</a> o <a href="https://vermutech.substack.com/archive" id="archive-button">consulta l’arxiu</a>.</p>
         </section>
 
-        <section id="benefits" aria-labelledby="benefits-heading">
-            <h2 id="benefits-heading">Per què Vermutech funciona</h2>
-            <div class="stats-row">
-                <div class="stat">
-                    <strong>✨ Selecció curada</strong>
-                    Contingut destil·lat perquè només hi arribi el que val la pena explorar.
-                </div>
-                <div class="stat">
-                    <strong>⏱️ Lectura breu</strong>
-                    Format micro-assaig que pots acabar mentre prepares el vermut.
-                </div>
-                <div class="stat">
-                    <strong>🧠 Conceptes clars</strong>
-                    Explicacions senzilles perquè entenguis el “per què” abans de posar-te a construir.
-                </div>
+        <section id="newsletter" aria-labelledby="newsletter-heading">
+            <h2 id="newsletter-heading">Què hi trobaràs</h2>
+            <ul class="newsletter-list">
+                <li>Una entrada personal sobre què he provat, què he descobert o què m’ha passat durant la setmana.</li>
+                <li>Programari i eines que val la pena provar, amb context d’ús.</li>
+                <li>Curiositats, recursos i una enquesta per saber què en penses.</li>
+            </ul>
+            <p>Segons el número, també hi pot haver un concepte tecnològic explicat sense fum, la veu del bot o una recomanació musical.</p>
+            <div class="cta-stack">
+                <a href="https://vermutech.substack.com/subscribe" class="cta-button primary">Subscriu-te a Substack</a>
+            </div>
+            <div class="subscription-embed" id="iframe-container">
+                <iframe data-src="https://vermutech.substack.com/embed" width="480" height="150" title="Formulari de subscripció Vermutech" loading="lazy"></iframe>
             </div>
         </section>
 
@@ -528,8 +456,8 @@
                          height="220">
                 </div>
                 <div>
-                    <p class="eyebrow" style="color: var(--vermutech-deep);">Sobre l'autor</p>
-                    <h2 style="color: var(--text-dark);" id="about-heading">Hola, sóc l'Eduard Carreras</h2>
+
+                    <h2 style="color: var(--text-dark);" id="about-heading">Hola, soc l'Eduard Carreras</h2>
                     <p>
                         Soc CTO i cofundador de <a href="https://gisce.net" target="_blank" rel="noopener">GISCE-TI</a>, on fa més de divuit anys que lidero el desenvolupament de solucions de programari per a empreses del sector energètic. M’apassiona crear arquitectures de programari intuïtives i d’alt rendiment, combinant experiència tècnica amb una mirada creativa i pràctica.
                     </p>
@@ -537,7 +465,7 @@
                         Com a enginyer i desenvolupador full-stack, he dissenyat productes per a facturació, mesura i gestió de xarxes que ajuden les companyies de serveis públics a ser més eficients i innovadores. També m’interessa tot el que té a veure amb la seguretat informàtica i les tècniques d’optimització de processos.
                     </p>
                     <p>
-                        A Vermutech comparteixo, cada diumenge a l’hora del vermut, allò que em mou: tecnologia, curiositat i reflexió. És un espai per explorar idees, eines i inspiracions sobre com la tecnologia pot millorar tant el nostre treball com la nostra manera d’entendre el món 🍸
+                        A Vermutech comparteixo, cada diumenge a l’hora del vermut, allò que em mou: tecnologia, curiositat i reflexió. És un espai per explorar idees, eines i inspiracions sobre com la tecnologia pot millorar tant el nostre treball com la nostra manera d’entendre el món.
                     </p>
                     <div class="author-links">
                         <a href="https://www.linkedin.com/in/ecarreras/" target="_blank" rel="noopener" aria-label="Eduard Carreras a LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg> LinkedIn</a>
@@ -601,45 +529,6 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
-<script defer>
-(function() {
-    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
-    const sections = navLinks
-        .map(link => ({
-            link,
-            target: document.querySelector(link.getAttribute('href'))
-        }))
-        .filter(item => item.target);
-
-    if (sections.length === 0) {
-        return;
-    }
-
-    const activate = id => {
-        navLinks.forEach(link => {
-            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
-    };
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                activate(entry.target.id);
-            }
-        });
-    }, {
-        rootMargin: '-45% 0px -40% 0px',
-        threshold: 0
-    });
-
-    sections.forEach(item => observer.observe(item.target));
-
-    // Default active link when page loads
-    if (sections.length > 0) {
-        activate(sections[0].target.id);
-    }
-})();
-</script>
 <script>
 // Carregar insights de forma async després de la càrrega de la pàgina
 if (window.location.hostname === 'vermutech.com') {
